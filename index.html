@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Tasks</title>
+
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tasks">
+<meta name="mobile-web-app-capable" content="yes">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="scrim" class="scrim" hidden></div>
+
+<!-- Navigation drawer -->
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-card">
+    <button class="drawer-row" id="allTasksBtn">
+      <span class="ico">&#9744;</span>
+      <span class="grow">My Tasks</span>
+      <span id="activeCount" class="count">0</span>
+    </button>
+  </div>
+
+  <div class="drawer-card">
+    <div class="drawer-row static">
+      <span class="ico">&#9729;</span>
+      <span class="grow">Local lists</span>
+      <button class="iconbtn" id="addListBtn" aria-label="Add list">+</button>
+    </div>
+    <div id="listContainer"></div>
+  </div>
+
+  <p class="version">Version <span id="version">1.0</span></p>
+</aside>
+
+<!-- Main screen -->
+<header class="header">
+  <h1 id="listTitle">Tasks</h1>
+  <button class="iconbtn gear" id="gearBtn" aria-label="Menu">&#9881;</button>
+</header>
+
+<div id="searchWrap" class="search-wrap" hidden>
+  <input id="searchInput" type="search" placeholder="Search tasks" autocomplete="off">
+</div>
+
+<main id="taskList" class="task-list"></main>
+
+<div id="emptyState" class="empty" hidden>No tasks yet — tap + to add one</div>
+
+<!-- Inline add row -->
+<div id="quickAdd" class="quick-add" hidden>
+  <input id="quickAddInput" type="text" placeholder="New task"
+         autocomplete="off" autocapitalize="sentences" enterkeyhint="done">
+  <button class="iconbtn send" id="quickAddSend" aria-label="Add">&#10148;</button>
+  <button class="iconbtn" id="quickAddClose" aria-label="Close">&#10005;</button>
+</div>
+
+<nav class="bottom-bar">
+  <button class="iconbtn" id="menuBtn" aria-label="Menu">&#9776;</button>
+  <button class="iconbtn" id="searchBtn" aria-label="Search">&#9906;</button>
+  <button class="iconbtn" id="sortBtn" aria-label="Sort">&#8801;</button>
+  <button class="iconbtn" id="moreBtn" aria-label="More">&#8942;</button>
+  <button class="fab" id="fab" aria-label="Add task">+</button>
+</nav>
+
+<!-- Menus -->
+<div id="sortMenu" class="menu" hidden></div>
+
+<div id="moreMenu" class="menu" hidden>
+  <button data-act="toggleCompleted"><span id="hideLabel">Hide completed</span></button>
+  <hr>
+  <button data-act="export">Export tasks</button>
+  <button data-act="import">Import tasks</button>
+  <hr>
+  <button data-act="deleteCompleted" class="danger">Delete completed</button>
+</div>
+
+<!-- Task editor -->
+<section id="editor" class="editor" hidden>
+  <div class="editor-bar">
+    <button class="iconbtn" id="editDelete" aria-label="Delete">&#128465;</button>
+    <span class="grow"></span>
+    <button class="save" id="editSave" aria-label="Save">&#128190;</button>
+  </div>
+  <div class="editor-row">
+    <input type="checkbox" id="editDone" class="cb">
+    <input type="text" id="editTitle" class="title-input" placeholder="Task name"
+           autocapitalize="sentences">
+  </div>
+  <textarea id="editNotes" class="notes-input" placeholder="Description"
+            autocapitalize="sentences"></textarea>
+</section>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
